@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FH Ramirez Concrete & Pavers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F47B20;
+    --orange-dark: #D4620A;
+    --orange-light: #FF9A40;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --gray-dark: #1C1C1C;
+    --gray-mid: #2E2E2E;
+    --gray: #4A4A4A;
+    --gray-light: #888;
+    --concrete: #C8C4BC;
+    --concrete-light: #E5E2DC;
+    --white: #FFFFFF;
+    --text-muted: #999;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 70px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(244,123,32,0.2);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.3rem; letter-spacing: 1px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--concrete); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: var(--black) !important;
+    padding: 9px 20px; border-radius: 3px; font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: var(--orange-light) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 0 80px 0;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0.92) 100%),
+      url('https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.04);
+    animation: heroPan 22s ease-in-out infinite alternate;
+  }
+  @keyframes heroPan {
+    0%   { transform: scale(1.04) translateX(0); }
+    100% { transform: scale(1.08) translateX(-2%); }
+  }
+  /* Concrete texture overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-badge {
+    position: relative; z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(244,123,32,0.15);
+    border: 1px solid rgba(244,123,32,0.4);
+    padding: 6px 16px; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--orange-light);
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 6px; }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px;
+    padding: 0 60px;
+  }
+  .hero-logo-img {
+    width: 180px; margin-bottom: 16px;
+    animation: fadeUp 0.9s ease 0.1s both;
+    filter: drop-shadow(0 4px 20px rgba(244,123,32,0.3));
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.0; text-transform: uppercase;
+    color: var(--white);
+    animation: fadeUp 0.9s ease 0.15s both;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--orange);
+    display: block;
+  }
+  .hero-sub {
+    margin-top: 20px; max-width: 580px;
+    font-size: 1.05rem; line-height: 1.65; color: var(--concrete-light);
+    font-weight: 300;
+    animation: fadeUp 0.9s ease 0.3s both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-top: 36px;
+    animation: fadeUp 0.9s ease 0.45s both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: var(--black);
+    padding: 15px 30px; border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.05rem; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,123,32,0.4); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 15px 30px; border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.05rem; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 0;
+    padding: 0 60px;
+    margin-top: 48px;
+    animation: fadeUp 0.9s ease 0.6s both;
+  }
+  .stat {
+    padding: 18px 36px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat:first-child { padding-left: 0; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2.2rem; color: var(--orange);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--concrete); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--orange); }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(2rem, 4vw, 3.2rem);
+    text-transform: uppercase; line-height: 1.05;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--dark); }
+  .services-header { max-width: 600px; margin-bottom: 60px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 3px;
+  }
+  .service-card {
+    background: var(--gray-dark);
+    padding: 28px 24px;
+    border-left: 3px solid transparent;
+    position: relative; overflow: hidden;
+    cursor: default;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .service-card.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(244,123,32,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover {
+    border-left-color: var(--orange);
+    background: var(--gray-mid);
+    transform: translateY(-3px);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    font-size: 1.6rem; margin-bottom: 12px;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.15); }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.05rem; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--white);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--black);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-graphic {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--gray-dark);
+  }
+  .about-graphic-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  /* Paver grid top half */
+  .paver-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: #1a1a1a;
+  }
+  .paver-cell {
+    background: #2a2a2a;
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+  .paver-cell::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%);
+  }
+  .paver-cell.orange { background: var(--orange-dark); }
+  .paver-cell.orange-light { background: var(--orange); }
+  .paver-cell.concrete { background: #3a3836; }
+  .paver-cell.concrete-light { background: #4a4846; }
+  /* Concrete slab bottom half */
+  .concrete-slab {
+    height: 45%;
+    background: linear-gradient(180deg, #2c2c2c 0%, #222 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .concrete-slab::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 99px, rgba(0,0,0,0.3) 99px, rgba(0,0,0,0.3) 100px),
+      repeating-linear-gradient(0deg, transparent, transparent 99px, rgba(0,0,0,0.3) 99px, rgba(0,0,0,0.3) 100px);
+  }
+  .concrete-slab::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(244,123,32,0.05) 0%, transparent 60%);
+  }
+  .slab-label {
+    position: absolute; bottom: 20px; left: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.6rem;
+    color: rgba(255,255,255,0.08);
+    text-transform: uppercase; letter-spacing: 4px;
+  }
+  /* Floating stats on the graphic */
+  .about-stat-float {
+    position: absolute;
+    background: var(--black);
+    border: 1px solid rgba(244,123,32,0.3);
+    padding: 14px 18px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  }
+  .about-stat-float .num { font-weight: 900; font-size: 2rem; color: var(--orange); line-height: 1; }
+  .about-stat-float .lbl { font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #777; margin-top: 2px; }
+  .about-stat-float.s1 { top: 20px; left: -20px; }
+  .about-stat-float.s2 { bottom: 30px; right: -20px; }
+  .about-accent {
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 120px; height: 120px;
+    background: var(--orange);
+    z-index: -1;
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+  .about-text .section-title { margin-bottom: 24px; }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.75; color: #aaa;
+    margin-bottom: 18px;
+  }
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 36px;
+  }
+  .pillar {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px;
+    background: var(--gray-dark);
+    border-radius: 2px;
+  }
+  .pillar-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .pillar-text strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--white); }
+  .pillar-text span { font-size: 0.8rem; color: var(--gray-light); }
+
+  /* ── ESTIMATE FORM ── */
+  #estimate {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    position: relative; overflow: hidden;
+  }
+  #estimate::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(244,123,32,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .estimate-inner {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .estimate-header { text-align: center; margin-bottom: 48px; }
+  .estimate-header .section-label { justify-content: center; }
+  .estimate-header .section-label::after { display: none; }
+  .estimate-header .section-title { margin-top: 10px; }
+  .estimate-header p { color: #888; margin-top: 16px; font-size: 1rem; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--concrete);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    padding: 13px 16px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--orange);
+    background: rgba(244,123,32,0.05);
+  }
+  .form-group select { cursor: pointer; appearance: none; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: #1c1c1c; color: var(--white); }
+
+  .file-upload {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 2px; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .file-upload:hover { border-color: var(--orange); }
+  .file-upload span { font-size: 0.9rem; color: #888; }
+  .file-upload input { display: none; }
+
+  .form-submit {
+    margin-top: 8px;
+    width: 100%;
+    background: var(--orange); color: var(--black);
+    border: none; cursor: pointer;
+    padding: 18px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.2rem; letter-spacing: 2px;
+    text-transform: uppercase; border-radius: 3px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.2s;
+  }
+  .form-submit:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,123,32,0.35); }
+
+  .wa-note {
+    text-align: center; margin-top: 14px;
+    font-size: 0.82rem; color: #555;
+  }
+  .wa-note strong { color: #25D366; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--gray-dark);
+    text-align: center;
+    padding: 80px 60px;
+  }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin: 40px 0;
+  }
+  .contact-card {
+    background: var(--dark);
+    padding: 32px;
+    border-radius: 3px;
+    border-top: 3px solid var(--orange);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: block;
+  }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+  .contact-card-icon { font-size: 2rem; margin-bottom: 12px; }
+  .contact-card-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .contact-card-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--white); }
+
+  .final-cta-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(1.5rem, 3vw, 2.5rem);
+    text-transform: uppercase; line-height: 1.1;
+    margin-bottom: 30px; color: var(--white);
+  }
+  .final-cta-text span { color: var(--orange); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    text-align: center;
+    padding: 28px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.8rem; color: #444;
+  }
+  footer strong { color: #666; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 58px; height: 58px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    animation: pulse 2.5s ease infinite;
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50%       { box-shadow: 0 4px 36px rgba(37,211,102,0.8); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-content, .hero-stats { padding: 0 24px; }
+    .hero-stats { flex-wrap: wrap; }
+    section { padding: 70px 24px; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .about-badge-float { right: 0; }
+    .form-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FH <span>RAMIREZ</span> CONCRETE & PAVERS</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#estimate">Estimate</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#estimate" class="nav-cta">Free Estimate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Bay Area's Trusted Concrete Specialists</div>
+    <img src="FH_Ramirez_concrete.png" alt="FH Ramirez Concrete & Pavers" class="hero-logo-img" onerror="this.style.display='none'">
+    <h1>Professional Concrete<br>& Paver Services<br><em>Built to Last</em></h1>
+    <p class="hero-sub">FH Ramirez Concrete & Pavers specializes in driveways, patios, sidewalks, retaining walls, pavers, steps, stairs, and custom concrete work for homes and commercial properties.</p>
+    <div class="hero-actions">
+      <a href="#estimate" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Request a Free Estimate
+      </a>
+      <a href="https://wa.me/4158502471" target="_blank" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Message Us on WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Projects Completed</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Licensed & Insured</div></div>
+    <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Estimates Always</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+  </div>
+  <div class="services-grid" id="servicesGrid">
+    <div class="service-card"><span class="service-icon">🏗️</span><div class="service-name">Concrete Driveways</div></div>
+    <div class="service-card"><span class="service-icon">🧱</span><div class="service-name">Paver Driveways</div></div>
+    <div class="service-card"><span class="service-icon">☀️</span><div class="service-name">Patios & Paver Patios</div></div>
+    <div class="service-card"><span class="service-icon">🚶</span><div class="service-name">Sidewalks & Walkways</div></div>
+    <div class="service-card"><span class="service-icon">🪜</span><div class="service-name">Steps & Stairs</div></div>
+    <div class="service-card"><span class="service-icon">🧱</span><div class="service-name">Retaining Walls</div></div>
+    <div class="service-card"><span class="service-icon">🚗</span><div class="service-name">Garage Floors</div></div>
+    <div class="service-card"><span class="service-icon">🎨</span><div class="service-name">Stamped & Colored Concrete</div></div>
+    <div class="service-card"><span class="service-icon">🔧</span><div class="service-name">Concrete Repair</div></div>
+    <div class="service-card"><span class="service-icon">🏢</span><div class="service-name">Commercial Concrete Work</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-graphic">
+      <div class="about-graphic-inner">
+        <div class="paver-grid">
+          <div class="paver-cell concrete-light"></div><div class="paver-cell concrete"></div><div class="paver-cell concrete-light"></div><div class="paver-cell concrete"></div>
+          <div class="paver-cell orange"></div><div class="paver-cell concrete-light"></div><div class="paver-cell concrete"></div><div class="paver-cell orange-light"></div>
+          <div class="paver-cell concrete"></div><div class="paver-cell orange-light"></div><div class="paver-cell concrete-light"></div><div class="paver-cell concrete"></div>
+          <div class="paver-cell concrete-light"></div><div class="paver-cell concrete"></div><div class="paver-cell orange"></div><div class="paver-cell concrete-light"></div>
+          <div class="paver-cell orange"></div><div class="paver-cell concrete-light"></div><div class="paver-cell concrete"></div><div class="paver-cell concrete-light"></div>
+          <div class="paver-cell concrete"></div><div class="paver-cell orange"></div><div class="paver-cell concrete-light"></div><div class="paver-cell orange-light"></div>
+        </div>
+        <div class="concrete-slab">
+          <div class="slab-label">CONCRETE & PAVERS</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-stat-float s1">
+      <div class="num">500+</div>
+      <div class="lbl">Projects Done</div>
+    </div>
+    <div class="about-stat-float s2">
+      <div class="num">15+</div>
+      <div class="lbl">Years Experience</div>
+    </div>
+    <div class="about-accent"></div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Concrete Done Right,<br><span style="color:var(--orange)">Every Time</span></h2>
+    <p>FH Ramirez Concrete & Pavers provides reliable concrete, paver, and hardscape services with a focus on durable work, clean finishes, and customer satisfaction.</p>
+    <p>Whether it's a new driveway, patio, sidewalk, wall, or repair project, we help customers improve the value and appearance of their property — residential or commercial.</p>
+    <div class="about-pillars">
+      <div class="pillar"><div class="pillar-icon">💪</div><div class="pillar-text"><strong>Built Tough</strong><span>Long-lasting finishes</span></div></div>
+      <div class="pillar"><div class="pillar-icon">✅</div><div class="pillar-text"><strong>Licensed & Insured</strong><span>Peace of mind</span></div></div>
+      <div class="pillar"><div class="pillar-icon">🤝</div><div class="pillar-text"><strong>Honest Pricing</strong><span>Free estimates always</span></div></div>
+      <div class="pillar"><div class="pillar-icon">⭐</div><div class="pillar-text"><strong>5-Star Quality</strong><span>Customer first</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE FORM -->
+<section id="estimate">
+  <div class="estimate-inner">
+    <div class="estimate-header reveal">
+      <div class="section-label">Get Started</div>
+      <h2 class="section-title">Request a Free Estimate</h2>
+      <p>Fill out the form below and your details will be sent directly to us via WhatsApp.</p>
+    </div>
+    <form id="estimateForm" class="reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fname" placeholder="John Smith" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="fphone" placeholder="(415) 000-0000" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="femail" placeholder="john@email.com">
+        </div>
+        <div class="form-group">
+          <label>Property Address / City *</label>
+          <input type="text" id="faddress" placeholder="San Francisco, CA" required>
+        </div>
+        <div class="form-group">
+          <label>Project Type *</label>
+          <select id="ftype" required>
+            <option value="">Select a project type...</option>
+            <option>Concrete Driveway</option>
+            <option>Paver Driveway</option>
+            <option>Patio</option>
+            <option>Paver Patio</option>
+            <option>Sidewalk</option>
+            <option>Walkway</option>
+            <option>Steps / Stairs</option>
+            <option>Concrete Wall</option>
+            <option>Retaining Wall</option>
+            <option>Concrete Slab</option>
+            <option>Foundation</option>
+            <option>Garage Floor</option>
+            <option>Stamped Concrete</option>
+            <option>Colored Concrete</option>
+            <option>Concrete Repair</option>
+            <option>Concrete Demolition & Removal</option>
+            <option>Paver Repair</option>
+            <option>Drainage Solution</option>
+            <option>Outdoor Living Space</option>
+            <option>Commercial Concrete Work</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Residential or Commercial</label>
+          <select id="fproptype">
+            <option value="">Select...</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Approximate Project Size</label>
+          <input type="text" id="fsize" placeholder="e.g. 500 sq ft, 20x30 ft">
+        </div>
+        <div class="form-group">
+          <label>Desired Start Date</label>
+          <input type="text" id="fdate" placeholder="e.g. ASAP, Next Month, Summer 2025">
+        </div>
+        <div class="form-group form-full">
+          <label>Upload Photos (optional)</label>
+          <label class="file-upload" id="fileLabel">
+            <span>📎 Click to attach photos of your project</span>
+            <input type="file" id="fphotos" accept="image/*" multiple onchange="updateFileLabel(this)">
+          </label>
+        </div>
+        <div class="form-group form-full">
+          <label>Message / Project Details</label>
+          <textarea id="fmessage" placeholder="Describe your project, any special requirements, or questions you have..."></textarea>
+        </div>
+        <div class="form-group form-full">
+          <button type="submit" class="form-submit">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Send via WhatsApp — Get My Free Estimate
+          </button>
+        </div>
+      </div>
+    </form>
+    <p class="wa-note">Submitting opens <strong>WhatsApp</strong> with your details pre-filled. No app? We'll reply to your phone or email.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label" style="justify-content:center;">
+      <span>Reach Out</span>
+    </div>
+    <div class="final-cta-text">Get a Free Concrete or<br><span>Paver Estimate Today</span></div>
+    <div class="contact-grid">
+      <a href="tel:4158502471" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Call or WhatsApp</div>
+        <div class="contact-card-value">415-850-2471</div>
+      </a>
+      <a href="mailto:fredyramirez650@hotmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email Us</div>
+        <div class="contact-card-value" style="font-size:1rem;">fredyramirez650@hotmail.com</div>
+      </a>
+    </div>
+    <a href="#estimate" class="btn-primary" style="display:inline-flex; margin-top: 10px;">
+      Request a Free Estimate →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>© 2025 FH Ramirez Concrete & Pavers</strong> &nbsp;|&nbsp; All Rights Reserved &nbsp;|&nbsp; 415-850-2471 &nbsp;|&nbsp; Bay Area, CA
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/4158502471" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Service cards staggered reveal
+  const cards = document.querySelectorAll('.service-card');
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = Array.from(cards).indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 45);
+        cardObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => cardObserver.observe(c));
+
+  // Transition on each card
+  cards.forEach((c, i) => {
+    c.style.transition = `opacity 0.4s ease ${i * 0.03}s, transform 0.4s ease ${i * 0.03}s, border-left-color 0.3s, background 0.3s, transform 0.3s`;
+  });
+
+  // File label update
+  function updateFileLabel(input) {
+    const label = document.getElementById('fileLabel').querySelector('span');
+    if (input.files.length > 0) {
+      label.textContent = `📎 ${input.files.length} file(s) selected`;
+    }
+  }
+
+  // Form → WhatsApp
+  document.getElementById('estimateForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name    = document.getElementById('fname').value;
+    const phone   = document.getElementById('fphone').value;
+    const email   = document.getElementById('femail').value;
+    const address = document.getElementById('faddress').value;
+    const type    = document.getElementById('ftype').value;
+    const proptype= document.getElementById('fproptype').value;
+    const size    = document.getElementById('fsize').value;
+    const date    = document.getElementById('fdate').value;
+    const message = document.getElementById('fmessage').value;
+
+    const text = [
+      `🏗️ *FH RAMIREZ — FREE ESTIMATE REQUEST*`,
+      ``,
+      `👤 *Name:* ${name}`,
+      `📞 *Phone:* ${phone}`,
+      `📧 *Email:* ${email || 'N/A'}`,
+      `📍 *Property Address/City:* ${address}`,
+      `🔨 *Project Type:* ${type}`,
+      `🏠 *Property Type:* ${proptype || 'N/A'}`,
+      `📐 *Approx. Size:* ${size || 'N/A'}`,
+      `📅 *Desired Timeline:* ${date || 'N/A'}`,
+      ``,
+      `💬 *Details:*`,
+      message || 'No additional details provided.',
+    ].join('\n');
+
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/4158502471?text=${encoded}`, '_blank');
+  });
+
+  // Nav active on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 100;
+    sections.forEach(s => {
+      if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) {
+        document.querySelectorAll('.nav-links a').forEach(a => {
+          a.style.color = a.getAttribute('href') === `#${s.id}` ? 'var(--orange)' : '';
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
